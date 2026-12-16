@@ -164,8 +164,14 @@ describe('BR-06 mượn bằng quét mã, hạn trả', () => {
     const r2 = await lend(c, reader.id, [copies[0].id], { clientKey, pay: { method: 'cash' } });
     expect(r2.json().id).toBe(loan.id);
     expect(loan.code).toMatch(/^PM/);
-    const due = new Date(loan.items[0].dueAt + 7 * HOUR); // giờ VN
-    expect(due.getUTCHours()).toBe(23);
+    // Kiểm theo múi giờ thư viện trong cài đặt, không phụ thuộc múi giờ máy chạy test.
+    const { timezone } = await c.ok<any>('GET', '/settings');
+    const local = (ms: number) => new Intl.DateTimeFormat('en-GB', {
+      timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    }).format(ms);
+    expect(local(loan.items[0].dueAt)).toMatch(/ 23:59$/);
+    expect(local(loan.items[0].dueAt + 1)).toMatch(/ 00:00$/);
+    expect(local(loan.items[0].dueAt).slice(0, 10)).toBe(local(env.clock.now + 14 * DAY).slice(0, 10));
     expect(loan.items[0].dueAt - env.clock.now).toBeGreaterThan(14 * DAY - 11 * HOUR);
     expect(loan.money.paidMinor).toBe(title.rentFeeMinor);
     expect((await c.ok<any>('GET', `/copies/${copies[0].id}`)).state).toBe('on_loan');
