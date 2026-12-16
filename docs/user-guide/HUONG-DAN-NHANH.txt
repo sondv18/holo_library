@@ -1,0 +1,71 @@
+HOLO Library - HƯỚNG DẪN NHANH
+================================
+
+1. KHỞI ĐỘNG
+   - Bấm biểu tượng "HOLO Library" trên màn hình. Cửa sổ phần mềm tự mở.
+   - Biểu tượng nhỏ ở khay hệ thống: bấm đúp để mở lại; chuột phải để
+     Sao lưu ngay / Mở thư mục dữ liệu / Mở bằng trình duyệt / Thoát.
+   - Lần đầu: nhập tên thư viện, tạo tài khoản chủ (mật khẩu + mã PIN),
+     đọc và tích ô đồng ý điều khoản. Có thể bật dữ liệu mẫu để làm quen.
+
+2. CHUẨN BỊ
+   - Quản trị > Hạng thẻ: phí thường niên, thời hạn thẻ, số sách tối đa
+     đang mượn, số ngày mượn mỗi lượt, số lần gia hạn, phí quá hạn mỗi cuốn
+     mỗi ngày, có thu cọc hay không, giảm phí thuê.
+   - Kho sách > Đầu sách > Thêm đầu sách: quét mã ISBN trên bìa, nhập tên,
+     tác giả, thể loại, giá bìa, phí thuê (0 = miễn phí), cọc. Sau đó
+     "Thêm bản sách": số bản, kệ, tình trạng; tích "In nhãn mã vạch" để in
+     nhãn dán lên sách (máy in A4, 3 cột).
+   - Quản trị > Cài đặt: ân hạn trả trễ, số ngày giữ sách đặt trước, ngưỡng
+     khóa mượn khi quá hạn / còn nợ, nhắc hạn trước mấy ngày, nội quy in
+     trên phiếu mượn (mẫu, thư viện tự rà soát).
+
+3. BẠN ĐỌC & THẺ
+   - Mở ca (Mượn trả > Ca làm việc) trước khi thu tiền.
+   - Bạn đọc & thẻ > Thêm bạn đọc, rồi "Cấp thẻ": chọn hạng, thu phí
+     thường niên, in phiếu thu. Gia hạn / đổi hạng cũng ở đây.
+   - Quản lý có thể khóa thẻ (bắt buộc lý do). Thẻ hết hạn, có sách quá
+     hạn hoặc còn nợ thì tạm khóa mượn; quản lý nhập PIN để duyệt cho mượn.
+
+4. CHO MƯỢN (F1 - Quầy mượn trả)
+   - Quét thẻ bạn đọc (hoặc gõ mã thẻ / tên / SĐT rồi Enter).
+   - Quét mã vạch từng cuốn. Phần mềm hiện hạn trả, phí thuê, cọc và lý do
+     không cho mượn nếu có (vượt số cuốn, đã mượn cùng đầu sách, sách đang
+     giữ cho người khác...).
+   - "Cho mượn": thu tiền ngay nếu có, in phiếu mượn.
+
+5. TRẢ / GIA HẠN
+   - Tab "Trả / gia hạn": quét mã cuốn sách. Bấm Trả sách (chọn bình
+     thường / hỏng / mất; có bồi thường thì bạn đọc phải đồng ý) hoặc
+     Gia hạn (khi chưa quá hạn, chưa hết lượt và không có ai đang chờ).
+   - Phí quá hạn tính tự động theo ngày. Trả đủ và không còn tiền thì phiếu
+     tự đóng; còn tiền thì "Quyết toán": cấn cọc, hoàn cọc dư, thu thêm hoặc
+     ghi nợ.
+   - Phiếu đã quyết toán chỉ điều chỉnh bằng "Điều chỉnh sau quyết toán".
+
+6. ĐẶT GIỮ & NHẮC HẠN
+   - Hết bản trên kệ: mở đầu sách > "Đặt giữ cho bạn đọc". Khi có người trả,
+     sách tự giữ cho người đầu hàng chờ; Tổng quan hiện "Sách đặt giữ đã về".
+   - Mượn trả > Nhắc hạn trả: danh sách sắp đến hạn / quá hạn kèm SĐT; gọi
+     điện hoặc nhắn tin rồi bấm "Ghi nhận đã nhắc".
+
+7. KIỂM KÊ, CHUYỂN KỆ, THANH LÝ
+   - Kho sách > Kiểm kê > Mở phiên (có thể chỉ một dãy kệ). Nhập kệ đang
+     đứng, quét lần lượt từng cuốn. Chốt kiểm kê: sửa kệ cho sách sai vị
+     trí, đánh dấu mất các bản không thấy.
+   - Kho sách > Bản sách & kệ: chọn nhiều bản > Chuyển vị trí / In nhãn.
+     Mở một bản để Đổi trạng thái hoặc Thanh lý (tiền vào ca).
+
+8. KẾT CA
+   - Mượn trả > Ca làm việc > Kết ca > nhập tiền mặt đếm thực tế.
+
+9. SAO LƯU - RẤT QUAN TRỌNG
+   - Phần mềm tự sao lưu mỗi ngày, khi kết ca và khi thoát.
+   - Vào "Sao lưu" đặt THƯ MỤC SAO LƯU NGOÀI (USB, ổ khác, OneDrive...).
+     Đặt mật khẩu sao lưu: dữ liệu có giấy tờ, SĐT của bạn đọc.
+   - Dữ liệu nằm tại: %LOCALAPPDATA%\LibraryHoloAI\data
+
+10. GIẤY PHÉP
+   Phần mềm tự do theo GNU GPL v3 hoặc mới hơn (xem LICENSE.txt).
+   Không có bảo hành. Phiếu mượn và nội quy in ra là mẫu tham khảo, không
+   phải tư vấn pháp lý; phiếu in ra không phải hóa đơn điện tử.
