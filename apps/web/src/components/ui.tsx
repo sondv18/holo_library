@@ -34,11 +34,16 @@ export const Button = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLBut
   },
 );
 
+/** w-full mặc định, trừ khi className đã đặt bề rộng (w-72, w-auto…): hai lớp w-* cùng lúc thì w-full thắng, ô lọc giãn hết hàng. */
+function widthOr(className: string | undefined): string | false {
+  return !/(^|\s)(w-|flex-1)/.test(className ?? '') && 'w-full';
+}
+
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...rest }, ref) {
   return (
     <input
       ref={ref}
-      className={cx('h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 disabled:bg-slate-100', className)}
+      className={cx('h-10 rounded-md border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 disabled:bg-slate-100', widthOr(className), className)}
       {...rest}
     />
   );
@@ -50,7 +55,7 @@ export function Textarea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement
 
 export function Select({ className, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select className={cx('h-10 w-full rounded-md border border-slate-300 bg-white px-2 text-sm outline-none focus:border-brand-500', className)} {...rest}>
+    <select className={cx('h-10 rounded-md border border-slate-300 bg-white px-2 text-sm outline-none focus:border-brand-500', widthOr(className), className)} {...rest}>
       {children}
     </select>
   );
@@ -323,11 +328,11 @@ export function Alert({ kind = 'info', children }: { kind?: 'info' | 'warn' | 'e
 
 export function Tabs<T extends string>({ value, onChange, items }: { value: T; onChange: (v: T) => void; items: { value: T; label: ReactNode }[] }) {
   return (
-    <div className="mb-4 flex gap-1 border-b border-slate-200">
+    <div className="mb-4 flex flex-wrap gap-x-1 border-b border-slate-200">
       {items.map((i) => (
         <button
           key={i.value}
-          className={cx('-mb-px border-b-2 px-4 py-2 text-sm font-semibold', value === i.value ? 'border-brand-600 text-brand-700' : 'border-transparent text-slate-500 hover:text-slate-800')}
+          className={cx('-mb-px shrink-0 whitespace-nowrap border-b-2 px-4 py-2 text-sm font-semibold', value === i.value ? 'border-brand-600 text-brand-700' : 'border-transparent text-slate-500 hover:text-slate-800')}
           onClick={() => onChange(i.value)}
         >
           {i.label}
