@@ -33,7 +33,7 @@ export default function Reservations() {
   return (
     <div>
       <PageHeader title={t('Đặt giữ sách')}>{t('Đặt giữ từ trang Đầu sách khi hết bản trên kệ')}</PageHeader>
-      <div className="mb-3 flex flex-wrap gap-2">
+      <div data-tour="reservations-filter" className="mb-3 flex flex-wrap gap-2">
         <Select className="w-auto" value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="waiting,ready">{t('Đang chờ và đã giữ sách')}</option>
           <option value="ready">{t('Sách đã về, chờ lấy')}</option>
@@ -43,6 +43,7 @@ export default function Reservations() {
         <BranchSelect value={branchId} onChange={setBranchId} />
       </div>
       <Table
+        tour="reservations-list"
         rows={list.data ?? []}
         rowKey={(v) => v.id}
         columns={[

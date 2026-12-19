@@ -35,7 +35,7 @@ export default function Copies() {
             <Button variant="outline" onClick={() => void download(`/copies?${qs}&format=xlsx`, 'ban-sach.xlsx').catch((e) => toast(errMsg(e), 'error'))}>
               <Download size={16} /> {t('Xuất Excel')}
             </Button>
-            <Button variant="outline" disabled={!picked.length} onClick={() => void printUrl(`/print/labels?ids=${picked.join(',')}`)}>
+            <Button data-tour="copies-labels" variant="outline" disabled={!picked.length} onClick={() => void printUrl(`/print/labels?ids=${picked.join(',')}`)}>
               <Printer size={16} /> {t('In nhãn ({n})', { n: picked.length })}
             </Button>
             {can('catalog.write') && (
@@ -48,7 +48,7 @@ export default function Copies() {
       >
         {t('Đầu sách mới và số bản thêm ở trang Đầu sách')}
       </PageHeader>
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div data-tour="copies-filter" className="mb-3 flex flex-wrap items-center gap-2">
         <div className="relative">
           <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <Input className="w-72 pl-9" placeholder={t('Mã vạch, tên sách…')} value={q} onChange={(e) => setQ(e.target.value)} />
@@ -67,6 +67,7 @@ export default function Copies() {
         <BranchSelect value={branchId} onChange={setBranchId} />
       </div>
       <Table
+        tour="copies-list"
         rows={rows}
         rowKey={(r) => r.id}
         onRow={(r) => setSp({ id: r.id })}

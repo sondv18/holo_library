@@ -20,6 +20,7 @@ export default function Circulation() {
     <div>
       <PageHeader title={t('Quầy mượn trả')}>{t('Quét thẻ bạn đọc và mã vạch sách bằng máy quét hoặc gõ tay rồi Enter')}</PageHeader>
       <Tabs
+        tour="circulation-tabs"
         value={tab}
         onChange={(v) => setSp({ tab: v })}
         items={[
@@ -116,7 +117,7 @@ function Lend() {
   return (
     <div className="grid gap-4 lg:grid-cols-5">
       <div className="space-y-4 lg:col-span-3">
-        <Card title={t('1. Bạn đọc')}>
+        <Card tour="circ-reader" title={t('1. Bạn đọc')}>
           {reader ? (
             <div className="space-y-2">
               <ReaderCard r={reader} />
@@ -135,7 +136,7 @@ function Lend() {
             <ReaderPicker autoFocus onPick={setReader} />
           )}
         </Card>
-        <Card title={t('2. Quét sách cho mượn')}>
+        <Card tour="circ-scan" title={t('2. Quét sách cho mượn')}>
           {!reader ? (
             <div className="text-sm text-slate-400">{t('Chọn bạn đọc trước')}</div>
           ) : !reader.tierId ? (
@@ -168,7 +169,7 @@ function Lend() {
         </Card>
       </div>
       <div className="space-y-4 lg:col-span-2">
-        <Card title={t('3. Xác nhận')}>
+        <Card tour="circ-confirm" title={t('3. Xác nhận')}>
           {!p ? (
             <div className="text-sm text-slate-400">{preview.isFetching ? t('Đang kiểm tra…') : preview.error ? errMsg(preview.error) : t('Quét sách để xem hạn trả và phí')}</div>
           ) : (
@@ -341,7 +342,7 @@ function Return() {
 
   return (
     <div className="space-y-4">
-      <Card>
+      <Card tour="return-scan">
         <ScanInput onScan={scan} placeholder={t('Quét mã vạch sách trả hoặc gia hạn')} />
         {scanErr && (
           <div className="mt-2">

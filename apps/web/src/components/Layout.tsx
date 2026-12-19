@@ -26,6 +26,7 @@ import {
   ChevronDown,
   Menu,
   X,
+  GraduationCap,
 } from 'lucide-react';
 import type { Permission } from '@library/shared';
 import { api } from '../lib/api.ts';
@@ -82,6 +83,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { to: '/users', label: 'Người dùng', icon: <UserCog size={18} />, perm: 'users.manage' },
       { to: '/settings', label: 'Cài đặt', icon: <SettingsIcon size={18} /> },
       { to: '/backup', label: 'Sao lưu & khôi phục', icon: <DatabaseBackup size={18} />, perm: 'backup.create' },
+      { to: '/guide', label: 'Hướng dẫn', icon: <GraduationCap size={18} /> },
       { to: '/about', label: 'Giới thiệu', icon: <Info size={18} /> },
     ],
   },
@@ -201,13 +203,14 @@ export function Layout({ children }: { children: ReactNode }) {
 
   /** Máy tính, bố cục ngang: thanh menu tối trên cùng, mỗi nhóm là một nút thả xuống. */
   const topNav = (
-    <div className="theme-fixed menu-surface no-print hidden h-14 shrink-0 items-center gap-1 bg-slate-900 px-3 text-slate-200 lg:flex">
+    <div data-tour="nav-main" className="theme-fixed menu-surface no-print hidden h-14 shrink-0 items-center gap-1 bg-slate-900 px-3 text-slate-200 lg:flex">
       <NavLink to="/" className="mr-2 flex items-center gap-2 font-bold text-white">
         <img src="/favicon.svg" alt="" className="h-8 w-8" />
         <span className="hidden xl:inline">HOLO Library</span>
       </NavLink>
       {can('loans.create') && (
         <NavLink
+          data-tour="nav-circulation"
           to="/circulation"
           className={({ isActive: a }) => cx('flex h-9 items-center gap-2 whitespace-nowrap rounded-md px-3 text-sm font-semibold', a ? 'bg-brand-600 text-white' : 'text-white hover:bg-slate-800')}
         >
@@ -308,7 +311,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <img src="/favicon.svg" alt="" className="h-8 w-8" />
           {!pos && <span>HOLO Library</span>}
         </div>
-        <nav className="flex-1 overflow-y-auto px-2 pb-4">{navList(pos)}</nav>
+        <nav data-tour="nav-main" className="flex-1 overflow-y-auto px-2 pb-4">{navList(pos)}</nav>
         <div className="border-t border-slate-800 p-3 text-xs">
           {!pos && (
             <div className="mb-2">
@@ -334,7 +337,7 @@ export function Layout({ children }: { children: ReactNode }) {
         )}
         {/* Điện thoại: thanh trên cùng để mở menu */}
         <header className="no-print flex h-12 shrink-0 items-center gap-2 border-b border-slate-200 bg-white px-2 lg:hidden">
-          <button className="rounded p-2 text-slate-700 hover:bg-slate-100" onClick={() => setDrawer(true)} aria-label={t('Mở menu')}>
+          <button data-tour="nav-mobile-menu" className="rounded p-2 text-slate-700 hover:bg-slate-100" onClick={() => setDrawer(true)} aria-label={t('Mở menu')}>
             <Menu size={22} />
           </button>
           <div className="min-w-0 flex-1 truncate font-semibold">{me.store.name}</div>

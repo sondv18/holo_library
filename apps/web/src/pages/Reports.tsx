@@ -32,7 +32,7 @@ export default function Reports() {
         title={t('Báo cáo')}
         actions={
           <>
-            <Button variant="outline" onClick={() => void exp('xlsx')}>
+            <Button data-tour="reports-export" variant="outline" onClick={() => void exp('xlsx')}>
               <FileSpreadsheet size={16} /> Excel
             </Button>
             <Button variant="outline" onClick={() => void exp('csv')}>
@@ -43,12 +43,12 @@ export default function Reports() {
       >
         {t('Doanh thu phiếu mượn ghi nhận khi bạn đọc trả đủ sách: phí thuê + phí quá hạn + bồi thường − giảm giá. Phí thẻ và thanh lý ghi nhận khi thu.')}
       </PageHeader>
-      <div className="flex flex-wrap items-center gap-3">
+      <div data-tour="reports-filter" className="flex flex-wrap items-center gap-3">
         <DateRange value={range} onChange={setRange} />
         <BranchSelect value={branchId} onChange={setBranchId} />
       </div>
       {s && (
-        <div className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
+        <div data-tour="reports-stats" className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
           <Stat label={t('Lượt mượn')} value={s.borrows} sub={t('{n} phiếu đã trả đủ', { n: s.loans })} />
           <Stat
             label={t('Doanh thu phiếu mượn')}
@@ -60,6 +60,7 @@ export default function Reports() {
         </div>
       )}
       <Tabs
+        tour="reports-tabs"
         value={kind}
         onChange={setKind}
         items={[

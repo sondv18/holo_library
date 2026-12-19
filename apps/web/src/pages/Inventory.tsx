@@ -38,7 +38,7 @@ function CountList({ onOpen }: { onOpen: (id: string) => void }) {
         title={t('Kiểm kê kho sách')}
         actions={
           can('inventory.run') && (
-            <Button onClick={() => setStarting(true)}>
+            <Button data-tour="inventory-start" onClick={() => setStarting(true)}>
               <Plus size={16} /> {t('Mở phiên kiểm kê')}
             </Button>
           )
@@ -47,6 +47,7 @@ function CountList({ onOpen }: { onOpen: (id: string) => void }) {
         {t('Quét mã vạch từng bản trên kệ; phần mềm so với sổ để tìm sách thiếu, sai kệ')}
       </PageHeader>
       <Table
+        tour="inventory-list"
         rows={list.data ?? []}
         rowKey={(k) => k.id}
         onRow={(k) => onOpen(k.id)}

@@ -6,6 +6,7 @@ import { dt, money } from '../lib/format.ts';
 import { useApp } from '../lib/store.ts';
 import { t, tMsg } from '../lib/i18n.ts';
 import { Alert, Card, Loading, PageHeader, Stat } from '../components/ui.tsx';
+import { OnboardingChecklist } from '../onboarding/index.ts';
 
 export default function Dashboard() {
   const can = useApp((s) => s.can);
@@ -19,6 +20,7 @@ export default function Dashboard() {
   return (
     <div>
       <PageHeader title={t('Xin chào, {name}', { name: me.user.fullName })}>{t('Tổng quan hoạt động thư viện hôm nay')}</PageHeader>
+      <OnboardingChecklist />
       <div className="mb-4 space-y-2">
         {info.data?.backup?.externalWarning && can('backup.create') && (
           <Alert kind="warn">
@@ -43,7 +45,7 @@ export default function Dashboard() {
         <Loading />
       ) : (
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
+          <div data-tour="dashboard-stats" className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
             <Stat label={t('Sách đang cho mượn')} value={d.outItems} sub={t('Mượn hôm nay {a} · trả hôm nay {b}', { a: d.borrowedToday, b: d.returnedToday })} />
             <Stat label={t('Bản sách trên kệ')} value={st('available')} tone="green" sub={t('{a} giữ chờ · {b} đang sửa', { a: st('on_hold'), b: st('repair') })} />
             <Stat label={t('Sách quá hạn')} value={d.overdueItems} tone={d.overdueItems ? 'red' : undefined} sub={t('{n} cuốn đến hạn hôm nay', { n: d.dueToday })} />

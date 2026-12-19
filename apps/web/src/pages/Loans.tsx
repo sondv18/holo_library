@@ -48,7 +48,7 @@ export default function Loans() {
           </>
         }
       />
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div data-tour="loans-filter" className="mb-3 flex flex-wrap items-center gap-2">
         <Input
           className="w-72"
           placeholder={t('Số phiếu, mã thẻ, tên bạn đọc, mã vạch, tên sách…')}
@@ -72,6 +72,7 @@ export default function Loans() {
         <BranchSelect value={branchId} onChange={setBranchId} />
       </div>
       <Table
+        tour="loans-list"
         rows={list.data?.items ?? []}
         rowKey={(r) => r.id}
         onRow={(r) => nav(`/loans/${r.id}`)}

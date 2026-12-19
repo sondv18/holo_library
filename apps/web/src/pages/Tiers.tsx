@@ -19,7 +19,7 @@ export default function Tiers() {
         title={t('Hạng thẻ')}
         actions={
           can('settings.manage') && (
-            <Button onClick={() => setEdit('new')}>
+            <Button data-tour="tiers-add" onClick={() => setEdit('new')}>
               <Plus size={16} /> {t('Thêm hạng thẻ')}
             </Button>
           )
@@ -28,6 +28,7 @@ export default function Tiers() {
         {t('Quy định mượn theo từng hạng thẻ bạn đọc. Sửa hạng không ảnh hưởng phiếu đã mượn.')}
       </PageHeader>
       <Table
+        tour="tiers-list"
         rows={list.data ?? []}
         rowKey={(r) => r.id}
         onRow={can('settings.manage') ? (r) => setEdit(r) : undefined}

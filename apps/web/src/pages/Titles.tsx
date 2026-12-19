@@ -37,14 +37,14 @@ export default function Titles() {
               <Download size={16} /> {t('Xuất Excel')}
             </Button>
             {can('catalog.write') && (
-              <Button onClick={() => setEdit('new')}>
+              <Button data-tour="titles-add" onClick={() => setEdit('new')}>
                 <Plus size={16} /> {t('Thêm đầu sách')}
               </Button>
             )}
           </>
         }
       />
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div data-tour="titles-filter" className="mb-3 flex flex-wrap items-center gap-2">
         <Input
           className="w-72"
           placeholder={t('Tên sách, tác giả, ISBN, mã…')}
@@ -69,6 +69,7 @@ export default function Titles() {
         </Select>
       </div>
       <Table
+        tour="titles-list"
         rows={list.data?.items ?? []}
         rowKey={(r) => r.id}
         onRow={(r) => setSp({ id: r.id })}
@@ -162,6 +163,7 @@ function TitleForm({ title, onClose, onSaved }: { title: any | null; onClose: ()
   };
   return (
     <Modal
+      tour="title-form"
       open
       size="lg"
       onClose={onClose}

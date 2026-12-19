@@ -40,14 +40,14 @@ export default function Readers() {
               <Download size={16} /> {t('Xuất Excel')}
             </Button>
             {can('readers.write') && (
-              <Button onClick={() => setEdit('new')}>
+              <Button data-tour="readers-add" onClick={() => setEdit('new')}>
                 <Plus size={16} /> {t('Thêm bạn đọc')}
               </Button>
             )}
           </>
         }
       />
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div data-tour="readers-filter" className="mb-3 flex flex-wrap items-center gap-2">
         <Input
           className="w-72"
           placeholder={t('Mã thẻ, tên, SĐT, giấy tờ…')}
@@ -76,6 +76,7 @@ export default function Readers() {
         <Checkbox checked={onlyDebt} onChange={setOnlyDebt} label={t('Chỉ bạn đọc đang nợ')} />
       </div>
       <Table
+        tour="readers-list"
         rows={list.data?.items ?? []}
         rowKey={(r) => r.id}
         onRow={(r) => setSp({ id: r.id })}
@@ -154,6 +155,7 @@ export function ReaderForm({ reader, onClose, onSaved }: { reader: any | null; o
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
   return (
     <Modal
+      tour="reader-form"
       open
       onClose={onClose}
       title={reader ? t('Sửa bạn đọc: {name}', { name: reader.name }) : t('Thêm bạn đọc')}

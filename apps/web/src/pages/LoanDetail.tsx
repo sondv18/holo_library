@@ -93,6 +93,7 @@ export default function LoanDetail() {
         <div className="space-y-4 lg:col-span-2">
           <ReaderCard r={r.reader} />
           <Card
+            tour="loan-items"
             title={t('Sách trong phiếu')}
             actions={
               r.status === 'active' && (
@@ -174,6 +175,7 @@ export default function LoanDetail() {
             />
           </Card>
           <Card
+            tour="loan-charges"
             title={t('Phụ phí, bồi thường')}
             actions={
               can('loans.return') && (
@@ -233,7 +235,7 @@ export default function LoanDetail() {
           </Card>
         </div>
         <div className="space-y-4">
-          <Card title={t('Tiền')}>
+          <Card tour="loan-money" title={t('Tiền')}>
             <div className="space-y-1 text-sm">
               <Row label={t('Phí thuê')} value={m.baseMinor} />
               <Row label={t('Phụ phí, bồi thường')} value={m.chargesMinor} />
