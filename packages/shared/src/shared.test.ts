@@ -7,6 +7,8 @@ import {
   movingAverage,
   parseMoney,
   parseQty,
+  formatMoney,
+  formatNumber,
   formatQty,
   ratioBp,
   toBaseQty,
@@ -128,3 +130,13 @@ describe('time', () => {
   });
 });
 
+
+describe('Định dạng số: không hiện số âm 0', () => {
+  it('-0 hiện là 0 (tiền, số, số lượng)', () => {
+    expect(formatMoney(-0)).toBe(formatMoney(0));
+    expect(formatMoney(-0)).not.toContain('-');
+    expect(formatNumber(-0)).toBe('0');
+    expect(formatQty(-0)).toBe('0');
+    expect(formatMoney(-1500)).toContain('-');
+  });
+});
