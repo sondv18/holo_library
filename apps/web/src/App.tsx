@@ -12,8 +12,9 @@ import { Toasts } from './components/Toasts.tsx';
 import { t } from './lib/i18n.ts';
 import { LoginPage } from './pages/Login.tsx';
 import { SetupPage } from './pages/Setup.tsx';
+// Tổng quan là màn mở đầu: tải cùng gói chính (không lazy) để màn có ngay khi vào, kể cả khi bấm ❓ / tour Chào mừng tự hiện.
+import Dashboard from './pages/Dashboard.tsx';
 
-const Dashboard = lazy(() => import('./pages/Dashboard.tsx'));
 const Circulation = lazy(() => import('./pages/Circulation.tsx'));
 const Loans = lazy(() => import('./pages/Loans.tsx'));
 const LoanDetail = lazy(() => import('./pages/LoanDetail.tsx'));

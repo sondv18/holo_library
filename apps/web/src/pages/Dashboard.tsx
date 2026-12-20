@@ -42,7 +42,13 @@ export default function Dashboard() {
         )}
       </div>
       {q.isLoading || !d ? (
-        <Loading />
+        <div className="space-y-4">
+          {/* Khung số liệu có ngay từ lúc vào màn (module Hướng dẫn chỉ vào đây cả khi đang tải) */}
+          <div data-tour="dashboard-stats" className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
+            <div className="col-span-2 h-24 rounded-xl border border-slate-200 bg-white lg:col-span-4" />
+          </div>
+          <Loading />
+        </div>
       ) : (
         <div className="space-y-4">
           <div data-tour="dashboard-stats" className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
