@@ -5,6 +5,7 @@
 //  3) Hành trình liền mạch: chạy trọn từ đầu (trang Hướng dẫn > Xem toàn bộ), kiểm tra thứ tự màn, nút "Tiếp: <màn> →",
 //     "Trước" quay về màn trước; dừng giữa chừng rồi "Tiếp tục từ chỗ dừng"; bấm ❓ > "Từ màn này đến hết" ở màn giữa.
 // Chạy trên máy tính (1366x800) và điện thoại (390x844). Không ghi gì vào dữ liệu ngoài việc mở ca nếu chưa mở.
+//  5) Bấm ❓ > "Chỉ màn này" khi API của màn trả chậm 1,5 giây: các tổng "Bước x/y" phải giống hệt khi tải nhanh.
 //  4) Mở một bản ghi thật giữa tour: bấm một phiếu mượn (bước kế chỉ vào nội dung phiếu), bấm thẻ Trả / gia hạn.
 //
 // Cách chạy (Node 26 chạy thẳng file .ts):
@@ -13,7 +14,7 @@
 //   node scripts/tour-e2e.ts
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, type Browser, type BrowserContext, type Page } from 'playwright-core';
+import { chromium, type Browser, type BrowserContext, type Page, type Route } from 'playwright-core';
 import { FULL_JOURNEY, TOURS } from '../apps/web/src/onboarding/tours/index.ts';
 import { journeySegments, stepsForDevice, visibleTours } from '../apps/web/src/onboarding/registry.ts';
 
@@ -22,6 +23,8 @@ const SHOTS = process.env.LB_E2E_SHOTS ?? '';
 const accounts = [
   { user: process.env.LB_E2E_USER, pass: process.env.LB_E2E_PASS },
   { user: process.env.LB_E2E_USER2, pass: process.env.LB_E2E_PASS2 },
+  { user: process.env.LB_E2E_USER3, pass: process.env.LB_E2E_PASS3 },
+  { user: process.env.LB_E2E_USER4, pass: process.env.LB_E2E_PASS4 },
 ].filter((a): a is { user: string; pass: string } => !!a.user && !!a.pass);
 if (!accounts.length) {
   console.error('Cần LB_E2E_USER và LB_E2E_PASS (tài khoản thử).');
@@ -292,6 +295,8 @@ async function tourToStep(page: Page, tourId: string, target: string): Promise<b
 /** Bấm phần tử thật (không qua lớp phủ) rồi chờ popover sang bước chỉ vào `expect`. */
 async function openRecord(page: Page, label: string, tourId: string, from: string, click: string, expect: string) {
   if (!(await tourToStep(page, tourId, from))) return void errors.push(`[${label}] tour "${tourId}" không tới được bước ${from}`);
+  const total = async () => /(?:Bước|Step) \d+\/(\d+)/.exec((await readPop(page))?.progress ?? '')?.[1];
+  const before = await total();
   const el = page.locator(click).filter({ visible: true }).first();
   if (!(await el.count())) return void warn.push(`[${label}] tour "${tourId}": không có ${click} để bấm (chưa có dữ liệu?)`);
   await el.evaluate((e) => (e as HTMLElement).click());
@@ -303,6 +308,8 @@ async function openRecord(page: Page, label: string, tourId: string, from: strin
   if (!ok) errors.push(`[${label}] tour "${tourId}": bấm ${click} xong không sang bước ${expect}`);
   else {
     if (!(await visible(page, [expect], 3000))) errors.push(`[${label}] tour "${tourId}": bước ${expect} hiện nhưng không thấy phần tử`);
+    const after = await total();
+    if (after !== before) errors.push(`[${label}] tour "${tourId}": tổng bước đổi từ ${before} thành ${after} khi mở bản ghi`);
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${label}-mo-ban-ghi-${tourId}.png`) });
     console.log(`  ${label} mở bản ghi thật: ${tourId} → ${expect}`);
   }
@@ -313,6 +320,54 @@ async function runRecords(page: Page, label: string, viewer: { role: string; per
   const ids = visibleTours(TOURS, viewer).map((t) => t.id);
   if (ids.includes('loans')) await openRecord(page, label, 'loans', 'loans-list', '[data-tour="loans-list"] tbody tr, [data-tour="loans-list"] > div.cursor-pointer', 'loan-items');
   if (ids.includes('circulation')) await openRecord(page, label, 'circulation', 'circulation-tabs', '[data-tour="circulation-tabs"] button:nth-child(2)', 'return-scan');
+}
+
+const SLOW_API = /\/api\/v1\/(titles|copies|readers|loans|reservations|reminders|inventory|tiers|shifts|reports|settings)(\?|\/|$)/;
+
+/** ❓ > "Chỉ màn này" trên màn của tour, đi hết; trả về các tổng "Bước x/y" đã gặp (null nếu không chạy được). */
+async function helpOnlyHere(page: Page, route: string): Promise<number[] | null> {
+  await page.goto(BASE + route);
+  const help = page.locator('[data-tour="onb-help"]:visible').first();
+  if (!(await help.waitFor({ state: 'visible', timeout: 8000 }).then(() => true, () => false))) return null;
+  await help.click();
+  const only = page.locator('[data-onb-help="only-here"]');
+  if (await only.waitFor({ state: 'visible', timeout: 3000 }).then(() => true, () => false)) await only.click();
+  const totals: number[] = [];
+  for (let n = 0; n < 15; n++) {
+    const p = await readPop(page);
+    if (!p) break;
+    const m = /(?:Bước|Step) \d+\/(\d+)/.exec(p.progress);
+    if (m) totals.push(Number(m[1]));
+    if (isDone(p.next)) {
+      await page.locator('.driver-popover-next-btn').click();
+      break;
+    }
+    await clickAndWaitChange(page, '.driver-popover-next-btn', p.step);
+  }
+  await page.locator('.driver-popover-close-btn').click().catch(() => {});
+  return totals;
+}
+
+async function runSlowHelp(page: Page, label: string, viewer: { role: string; permissions: string[] }, desktop: boolean) {
+  const segs = journeySegments(FULL_JOURNEY, TOURS, viewer).filter((t) => stepsForDevice(t, desktop).length);
+  const slow = async (route: Route) => {
+    if (route.request().method() === 'GET') await new Promise((r) => setTimeout(r, 1500));
+    await route.continue().catch(() => undefined);
+  };
+  for (const t of segs) {
+    const route = t.routes![0]!;
+    const fast = await helpOnlyHere(page, route);
+    await page.route(SLOW_API, slow);
+    const late = await helpOnlyHere(page, route);
+    await page.unroute(SLOW_API, slow);
+    if (!fast?.length || !late?.length) {
+      errors.push(`[${label}] ❓ trên ${route}: không chạy được tour ${t.id}`);
+      continue;
+    }
+    // Tổng ở bước đầu phải như khi tải nhanh (bước có điều kiện chưa vẽ kịp không bị bỏ sớm); cả chuỗi tổng cũng phải giống.
+    if (late.join(',') !== fast.join(',')) errors.push(`[${label}] ❓ khi tải chậm trên ${route}: tổng bước ${late.join(',')} ≠ ${fast.join(',')} khi tải nhanh`);
+  }
+  console.log(`  ${label} ❓ khi API chậm: ${segs.length} màn`);
 }
 
 const browser = await launch();
@@ -330,6 +385,7 @@ try {
       await checkSelectors(page, label, me, vp.desktop);
       await runTours(page, label, me);
       await runRecords(page, label, me);
+      await runSlowHelp(page, label, me, vp.desktop);
       await runJourney(page, label, me, vp.desktop);
       await ctx.close();
     }
