@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 0.1.1 — 2026-12-20 (Hướng dẫn trong phần mềm)
+- Hành trình hướng dẫn liền mạch qua 12 màn (Tổng quan → Cài đặt thư viện → Hạng thẻ → Đầu sách → Bản sách & kệ → Bạn đọc & thẻ → Quầy mượn trả → Phiếu mượn → Đặt giữ sách → Kiểm kê → Ca làm việc → Báo cáo); nút ❓ "Từ màn này đến hết" / "Chỉ màn này"; trang Hướng dẫn xem từ đầu hoặc tiếp tục từ chỗ dừng.
+- Bỏ qua màn / bước không có quyền, bộ đếm "Màn x/y · Bước a/b"; khung hướng dẫn theo màu chủ đạo. Xem docs/release-notes/v0.1.1.md.
+
 ## 0.1.0 — 2026-12-16 (HOLO Library: mượn trả thư viện, tiệm cho thuê sách)
 - Sản phẩm mới dựng từ khuôn HOLO Costume: bỏ size, màu, lịch giữ có thời gian giặt, giặt / sửa, số đo, bộ trang phục, phụ kiện, hợp đồng; thêm đầu sách ISBN, bản sách có mã vạch và vị trí kệ, thẻ bạn đọc theo hạng (phí thường niên, hạn thẻ, số sách tối đa), quầy mượn / trả / gia hạn bằng quét mã, đặt giữ theo hàng chờ, phí quá hạn theo ngày, khóa thẻ khi quá hạn / nợ, kiểm kê kho sách, chuyển kệ, nhắc hạn, thanh lý, báo cáo sách phổ biến và lượt đọc. Chi tiết: `docs/release-notes/v0.1.0.md`.
 - Đánh lại số phiên bản từ 0.1.0. Các mục dưới đây là lịch sử của khuôn gốc HOLO POS.
