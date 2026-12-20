@@ -18,6 +18,7 @@ import {
   overdueDays,
   tierRentFee,
 } from './library.ts';
+import { businessDate } from './time.ts';
 
 const TZ = 'Asia/Ho_Chi_Minh';
 
@@ -50,6 +51,15 @@ describe('BR-03 hạn thẻ', () => {
     const e = nextCardExpiry(expired, now, 12, TZ);
     expect(e).toBeLessThan(now + 367 * DAY_MS);
     expect(e).toBeGreaterThan(now + 364 * DAY_MS);
+  });
+  it('cộng tháng theo ngày giờ thư viện, không theo UTC (cấp thẻ lúc 6:00 sáng 31/1 giờ VN)', () => {
+    // 31/01/2027 06:00 giờ VN = 30/01 23:00 UTC: theo UTC sẽ ra 28/02 23:00 UTC = 01/03 giờ VN (sai một ngày)
+    const issued = Date.UTC(2027, 0, 30, 23);
+    const e = nextCardExpiry(null, issued, 1, 'Asia/Ho_Chi_Minh');
+    expect(businessDate(e, 'Asia/Ho_Chi_Minh')).toBe('20270228');
+    expect(businessDate(e + 1, 'Asia/Ho_Chi_Minh')).toBe('20270301');
+    // 12 tháng từ 15/03/2027 05:00 giờ VN (14/03 UTC) => hết ngày 15/03/2028
+    expect(businessDate(nextCardExpiry(null, Date.UTC(2027, 2, 14, 22), 12, 'Asia/Ho_Chi_Minh'), 'Asia/Ho_Chi_Minh')).toBe('20280315');
   });
 });
 

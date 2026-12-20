@@ -66,7 +66,13 @@ export function addMonths(epochMs: number, months: number): number {
 /** BR-03: hạn thẻ mới khi cấp / gia hạn = cuối ngày của max(hạn cũ, hôm nay) + số tháng của hạng thẻ. */
 export function nextCardExpiry(currentExpiry: number | null, now: number, months: number, timeZone: string): number {
   const from = currentExpiry && currentExpiry > now ? currentExpiry : now;
-  return endOfBusinessDay(addMonths(from, months), timeZone);
+  // Cộng tháng trên NGÀY theo giờ thư viện (không theo UTC: trước 7:00 sáng giờ VN ngày UTC còn là hôm qua).
+  const ymd = businessDate(from, timeZone);
+  const y = Number(ymd.slice(0, 4)), m = Number(ymd.slice(4, 6)) - 1, d = Number(ymd.slice(6, 8));
+  const lastDay = new Date(Date.UTC(y, m + months + 1, 0)).getUTCDate();
+  const t = new Date(Date.UTC(y, m + months, Math.min(d, lastDay)));
+  const target = `${t.getUTCFullYear()}${String(t.getUTCMonth() + 1).padStart(2, '0')}${String(t.getUTCDate()).padStart(2, '0')}`;
+  return endOfBusinessDay(zonedDateToEpoch(target, timeZone), timeZone);
 }
 
 /**
