@@ -39,6 +39,6 @@ for i in $(seq 1 30); do
   sleep 2
 done
 if [ -n "${T:-}" ]; then
-  echo "Mã khởi tạo cửa hàng lần đầu: $T"
+  echo "Mã khởi tạo thư viện lần đầu: $T"
   echo "(Xem lại bằng lệnh: cat $DIR/data/setup-token.txt — file tự xóa sau khi khởi tạo xong)"
 fi

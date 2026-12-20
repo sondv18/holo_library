@@ -28,7 +28,7 @@ function ensureRoles(ctx: AppContext): void {
 }
 
 export function runSetup(ctx: AppContext, input: z.infer<typeof SetupInput>): { userId: string } {
-  if (isSetupDone(ctx)) throw conflict('ALREADY_SETUP', 'Cửa hàng đã được thiết lập');
+  if (isSetupDone(ctx)) throw conflict('ALREADY_SETUP', 'Thư viện đã được thiết lập');
   const now = ctx.now();
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   const storeId = uuidv7();

@@ -91,7 +91,7 @@ export class AppContext {
   }
   storeId(): string {
     const s = this.store();
-    if (!s) throw new Error('Cửa hàng chưa được thiết lập');
+    if (!s) throw new Error('Thư viện chưa được thiết lập');
     return s.id;
   }
   tz(): string {

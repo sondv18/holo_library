@@ -25,7 +25,7 @@ const en: Record<string, string> = {
   'groupBy không hợp lệ': 'Invalid groupBy',
   'Cần gửi file sao lưu': 'A backup file must be sent',
   'Chức năng này chỉ dùng khi chạy trên một máy': 'This feature is only available in single-computer mode',
-  'Cửa hàng chưa được thiết lập': 'The store has not been set up',
+  'Thư viện chưa được thiết lập': 'The library has not been set up',
   'Cần productUnitId hoặc barcode': 'productUnitId or barcode is required',
 
   // ---- Tên đối tượng dùng với notFound()
@@ -45,7 +45,7 @@ const en: Record<string, string> = {
   'Ca làm việc': 'Shift',
 
   // ---- Đăng nhập / tài khoản / duyệt
-  'Cửa hàng đã được thiết lập': 'The store has already been set up',
+  'Thư viện đã được thiết lập': 'The library has already been set up',
   'Đăng nhập sai nhiều lần. Thử lại sau {wait} giây.': 'Too many failed sign-in attempts. Try again in {wait} seconds.',
   'Tên đăng nhập hoặc mật khẩu không đúng': 'Incorrect username or password',
   'Nhập PIN sai nhiều lần. Thử lại sau {wait} giây.': 'Too many incorrect PIN attempts. Try again in {wait} seconds.',
