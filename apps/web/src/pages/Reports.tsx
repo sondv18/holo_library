@@ -47,18 +47,23 @@ export default function Reports() {
         <DateRange value={range} onChange={setRange} />
         <BranchSelect value={branchId} onChange={setBranchId} />
       </div>
-      {s && (
-        <div data-tour="reports-stats" className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
-          <Stat label={t('Lượt mượn')} value={s.borrows} sub={t('{n} phiếu đã trả đủ', { n: s.loans })} />
-          <Stat
-            label={t('Doanh thu phiếu mượn')}
-            value={money(s.loanRevenueMinor)}
-            sub={t('Phí thuê {a} · quá hạn {b} · bồi thường {c} · giảm {d}', { a: money(s.rentMinor), b: money(s.lateMinor), c: money(s.compensationMinor), d: money(s.discountMinor) })}
-          />
-          <Stat label={t('Phí thẻ · thanh lý')} value={money(s.cardFeeMinor + s.salesMinor)} sub={t('{a} thẻ · {b} bản thanh lý', { a: s.cardFeeCount, b: s.salesCount })} />
-          <Stat label={t('Tổng doanh thu')} value={money(s.totalMinor)} tone="green" />
-        </div>
-      )}
+      {/* Khung luôn có từ lúc vào màn (module Hướng dẫn chỉ vào đây cả khi số liệu đang tải) */}
+      <div data-tour="reports-stats" className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
+        {s ? (
+          <>
+            <Stat label={t('Lượt mượn')} value={s.borrows} sub={t('{n} phiếu đã trả đủ', { n: s.loans })} />
+            <Stat
+              label={t('Doanh thu phiếu mượn')}
+              value={money(s.loanRevenueMinor)}
+              sub={t('Phí thuê {a} · quá hạn {b} · bồi thường {c} · giảm {d}', { a: money(s.rentMinor), b: money(s.lateMinor), c: money(s.compensationMinor), d: money(s.discountMinor) })}
+            />
+            <Stat label={t('Phí thẻ · thanh lý')} value={money(s.cardFeeMinor + s.salesMinor)} sub={t('{a} thẻ · {b} bản thanh lý', { a: s.cardFeeCount, b: s.salesCount })} />
+            <Stat label={t('Tổng doanh thu')} value={money(s.totalMinor)} tone="green" />
+          </>
+        ) : (
+          <div className="col-span-2 h-24 rounded-xl border border-slate-200 bg-white lg:col-span-4" />
+        )}
+      </div>
       <Tabs
         tour="reports-tabs"
         value={kind}
