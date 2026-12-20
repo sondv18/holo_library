@@ -82,6 +82,12 @@ function decrypt(buf: Buffer, password: string | undefined): Buffer {
   }
 }
 
+/** Ngày theo giờ máy chạy phần mềm, dạng yyyymmdd (tên file nhật ký; không dùng toISOString vì đó là giờ UTC). */
+export function localDay(d = new Date()): string {
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`;
+}
+
 function stamp(ctx: AppContext, at: number): string {
   const p = new Intl.DateTimeFormat('en-CA', {
     timeZone: ctx.tz(),
