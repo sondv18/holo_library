@@ -27,4 +27,8 @@ describe('Chữ sót từ khuôn gốc trong file phát hành', () => {
     expect(read('apps/server/src/application/auth.ts')).not.toMatch(/'Cửa hàng/);
     expect(read('apps/server/src/core/context.ts')).not.toMatch(/'Cửa hàng/);
   });
+  it('ví dụ thư mục sao lưu không còn SaoLuuPOS của khuôn', () => {
+    for (const f of ['apps/web/src/pages/Backup.tsx', 'packages/shared/src/i18n/en/admin.ts', 'docs/user-guide/cai-dat-may-chu-vps.md'])
+      expect(read(f), f).not.toMatch(/SaoLuuPOS|POSBackup/);
+  });
 });

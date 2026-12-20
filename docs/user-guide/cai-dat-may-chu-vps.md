@@ -59,7 +59,7 @@ Máy in hóa đơn phải đặt là **máy in mặc định** của Windows.
   - Hoặc đồng bộ thư mục `/opt/library-holoai/backup-ext` lên Google Drive bằng [rclone](https://rclone.org/drive/). Mỗi bản sao lưu đều được chép thêm vào thư mục này. Ví dụ, sau khi `rclone config` tạo kết nối tên `gdrive`, thêm vào `crontab -e`:
 
     ```
-    30 * * * * rclone copy /opt/library-holoai/backup-ext gdrive:SaoLuuPOS
+    30 * * * * rclone copy /opt/library-holoai/backup-ext gdrive:SaoLuuThuVien
     ```
 
 - Nên bật **Mã hóa bản sao lưu** trong màn Sao lưu khi cất bản sao lưu lên đám mây.
