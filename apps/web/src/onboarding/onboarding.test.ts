@@ -110,8 +110,8 @@ describe('Registry: lọc theo vai trò / quyền / màn', () => {
   const ids = (v: Viewer) => visibleTours(TOURS, v).map((t) => t.id);
 
   it('thủ thư và nhân viên kho sách chỉ thấy tour màn mình được dùng', () => {
-    expect(ids(viewer('librarian')).sort()).toEqual(['circulation', 'copies', 'inventory', 'loans', 'readers', 'reservations', 'shifts', 'tiers', 'titles', 'welcome'].sort());
-    expect(ids(viewer('stocker')).sort()).toEqual(['copies', 'inventory', 'loans', 'readers', 'reservations', 'tiers', 'titles', 'welcome'].sort());
+    expect(ids(viewer('librarian')).sort()).toEqual(['circulation', 'copies', 'inventory', 'loans', 'readers', 'reminders', 'reservations', 'shifts', 'tiers', 'titles', 'welcome'].sort());
+    expect(ids(viewer('stocker')).sort()).toEqual(['copies', 'inventory', 'loans', 'readers', 'reminders', 'reservations', 'tiers', 'titles', 'welcome'].sort());
   });
   it('quản lý không thấy tour cần quyền cài đặt', () => {
     const m = ids(viewer('manager'));
@@ -163,10 +163,10 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
   const tour = (id: string) => TOURS.find((x) => x.id === id)!;
 
   it('thứ tự nghiệp vụ thư viện; màn không có quyền bị bỏ qua', () => {
-    expect(ids(viewer('admin'))).toEqual(['welcome', 'store-info', 'tiers', 'titles', 'copies', 'readers', 'circulation', 'loans', 'reservations', 'inventory', 'shifts', 'reports']);
-    expect(ids(viewer('manager'))).toEqual(['welcome', 'tiers', 'titles', 'copies', 'readers', 'circulation', 'loans', 'reservations', 'inventory', 'shifts', 'reports']);
-    expect(ids(viewer('librarian'))).toEqual(['welcome', 'tiers', 'titles', 'copies', 'readers', 'circulation', 'loans', 'reservations', 'inventory', 'shifts']);
-    expect(ids(viewer('stocker'))).toEqual(['welcome', 'tiers', 'titles', 'copies', 'readers', 'loans', 'reservations', 'inventory']);
+    expect(ids(viewer('admin'))).toEqual(['welcome', 'store-info', 'tiers', 'titles', 'copies', 'readers', 'circulation', 'loans', 'reminders', 'reservations', 'inventory', 'shifts', 'reports']);
+    expect(ids(viewer('manager'))).toEqual(['welcome', 'tiers', 'titles', 'copies', 'readers', 'circulation', 'loans', 'reminders', 'reservations', 'inventory', 'shifts', 'reports']);
+    expect(ids(viewer('librarian'))).toEqual(['welcome', 'tiers', 'titles', 'copies', 'readers', 'circulation', 'loans', 'reminders', 'reservations', 'inventory', 'shifts']);
+    expect(ids(viewer('stocker'))).toEqual(['welcome', 'tiers', 'titles', 'copies', 'readers', 'loans', 'reminders', 'reservations', 'inventory']);
     expect(journeySegments({ id: 'x', title: '', summary: '', tourIds: ['khong-co', 'loans'] }, TOURS, viewer('stocker')).map((x) => x.id)).toEqual(['loans']);
   });
 
@@ -187,7 +187,8 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
     expect(segmentForRoute(segs, '/titles')).toBe(3);
     expect(segmentForRoute(segs, '/circulation')).toBe(6);
     expect(segmentForRoute(segs, '/loans/abc')).toBe(7);
-    expect(segmentForRoute(segs, '/reports')).toBe(11);
+    expect(segmentForRoute(segs, '/reminders')).toBe(8);
+    expect(segmentForRoute(segs, '/reports')).toBe(12);
     expect(segmentForRoute(segs, '/branches')).toBe(-1);
     const c = tour('circulation');
     const steps = stepsForDevice(c, true);

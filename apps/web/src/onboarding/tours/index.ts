@@ -324,6 +324,44 @@ const loans: TourDef = {
   ],
 };
 
+const reminders: TourDef = {
+  id: 'reminders',
+  title: 'Nhắc hạn trả',
+  screen: 'Nhắc hạn trả',
+  summary: 'Danh sách sách quá hạn và sắp đến hạn để gọi điện, nhắn tin bạn đọc, rồi ghi nhận đã nhắc.',
+  routes: ['/reminders'],
+  perms: ['loans.read'],
+  steps: [
+    {
+      target: 'reminders-filter',
+      route: '/reminders',
+      title: 'Chọn sách cần nhắc',
+      body: 'Danh sách gồm mọi cuốn đã quá hạn và cuốn đến hạn trong số ngày tới bạn nhập (mặc định 2 ngày). Lọc theo chi nhánh và chọn cách nhắc: gọi điện, SMS, Zalo, email.',
+      side: 'bottom',
+    },
+    {
+      target: 'reminders-list',
+      optional: true, // chỉ có khi có sách quá hạn / sắp đến hạn
+      title: 'Bạn đọc cần liên hệ',
+      body: 'Mỗi dòng là một cuốn: bạn đọc, số điện thoại, email, sách, số phiếu, hạn trả và số ngày quá hạn (tô đỏ). Cột Đã nhắc cho biết lần nhắc gần nhất để khỏi gọi trùng. Bấm vào dòng để mở phiếu mượn.',
+      side: 'top',
+    },
+    {
+      target: 'reminders-mark',
+      optional: true, // chỉ hiện với tài khoản được lập phiếu mượn
+      title: 'Ghi nhận đã nhắc',
+      body: 'Gọi hoặc nhắn xong, đánh dấu các dòng đã liên hệ rồi bấm nút này: phiếu mượn được ghi lần nhắc theo cách đã chọn ở trên.',
+      side: 'bottom',
+    },
+    {
+      target: 'reminders-export',
+      title: 'Xuất Excel',
+      body: 'Tải danh sách về máy để chia cho nhiều người gọi hoặc gửi tin nhắn hàng loạt.',
+      side: 'bottom',
+    },
+  ],
+};
+
 const reservations: TourDef = {
   id: 'reservations',
   title: 'Đặt giữ sách',
@@ -458,20 +496,20 @@ const printing: TourDef = {
   ],
 };
 
-export const TOURS: TourDef[] = [welcome, storeInfo, tiers, titles, copies, readers, circulation, loans, reservations, inventory, shifts, reports, printing];
+export const TOURS: TourDef[] = [welcome, storeInfo, tiers, titles, copies, readers, circulation, loans, reminders, reservations, inventory, shifts, reports, printing];
 
 /**
  * Hành trình đầy đủ: đi liền mạch qua các màn theo thứ tự nghiệp vụ thư viện
- * (cài đặt → hạng thẻ → đầu sách → bản sách → bạn đọc → quầy mượn trả → phiếu mượn / phí phạt → đặt giữ → kiểm kê → ca → báo cáo).
+ * (cài đặt → hạng thẻ → đầu sách → bản sách → bạn đọc → quầy mượn trả → phiếu mượn / phí phạt → nhắc hạn trả → đặt giữ → kiểm kê → ca → báo cáo).
  * Màn người dùng không có quyền thì tự bỏ qua (quản lý: không có Cài đặt thư viện; thủ thư: Tổng quan → Hạng thẻ →
- * Đầu sách → Bản sách & kệ → Bạn đọc & thẻ → Quầy mượn trả → Phiếu mượn → Đặt giữ sách → Kiểm kê → Ca làm việc;
- * nhân viên kho sách: Tổng quan → Hạng thẻ → Đầu sách → Bản sách & kệ → Bạn đọc & thẻ → Phiếu mượn → Đặt giữ sách → Kiểm kê).
+ * Đầu sách → Bản sách & kệ → Bạn đọc & thẻ → Quầy mượn trả → Phiếu mượn → Nhắc hạn trả → Đặt giữ sách → Kiểm kê → Ca làm việc;
+ * nhân viên kho sách: Tổng quan → Hạng thẻ → Đầu sách → Bản sách & kệ → Bạn đọc & thẻ → Phiếu mượn → Nhắc hạn trả → Đặt giữ sách → Kiểm kê).
  */
 export const FULL_JOURNEY: JourneyDef = {
   id: 'journey-full',
   title: 'Hướng dẫn đầy đủ',
   summary: 'Đi lần lượt qua các màn chính, từ cài đặt thư viện, đầu sách, bạn đọc tới mượn trả, phí phạt và xem báo cáo.',
-  tourIds: ['welcome', 'store-info', 'tiers', 'titles', 'copies', 'readers', 'circulation', 'loans', 'reservations', 'inventory', 'shifts', 'reports'],
+  tourIds: ['welcome', 'store-info', 'tiers', 'titles', 'copies', 'readers', 'circulation', 'loans', 'reminders', 'reservations', 'inventory', 'shifts', 'reports'],
   autoStartRoles: ['admin'],
 };
 export const JOURNEYS: JourneyDef[] = [FULL_JOURNEY];

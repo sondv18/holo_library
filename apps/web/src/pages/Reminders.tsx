@@ -39,11 +39,11 @@ export default function Reminders() {
         title={t('Nhắc hạn trả')}
         actions={
           <>
-            <Button variant="outline" onClick={() => void download(`/reminders?${qs}&format=xlsx`, 'nhac-han.xlsx').catch((e) => toast(errMsg(e), 'error'))}>
+            <Button data-tour="reminders-export" variant="outline" onClick={() => void download(`/reminders?${qs}&format=xlsx`, 'nhac-han.xlsx').catch((e) => toast(errMsg(e), 'error'))}>
               <Download size={16} /> {t('Xuất Excel')}
             </Button>
             {can('loans.create') && (
-              <Button disabled={!picked.length} onClick={() => void mark()}>
+              <Button data-tour="reminders-mark" disabled={!picked.length} onClick={() => void mark()}>
                 <Bell size={16} /> {t('Ghi nhận đã nhắc ({n})', { n: picked.length })}
               </Button>
             )}
@@ -52,7 +52,7 @@ export default function Reminders() {
       >
         {t('Danh sách sách quá hạn và sắp đến hạn để gọi điện, nhắn tin bạn đọc')}
       </PageHeader>
-      <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
+      <div className="mb-3 flex flex-wrap items-center gap-2 text-sm" data-tour="reminders-filter">
         <span>{t('Đến hạn trong')}</span>
         <Input className="w-20" inputMode="numeric" value={days} onChange={(e) => setDays(e.target.value.replace(/\D/g, ''))} />
         <span>{t('ngày tới')}</span>
@@ -66,6 +66,7 @@ export default function Reminders() {
         </Select>
       </div>
       <Table
+        tour="reminders-list"
         rows={rows}
         rowKey={(r) => r.itemId}
         onRow={(r) => nav(`/loans/${r.loanId}`)}

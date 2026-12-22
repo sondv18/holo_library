@@ -157,6 +157,22 @@ const en: Record<string, string> = {
   'Thu tiền và quyết toán': 'Collect and settle',
   'Thu tiền mặt, chuyển khoản VietQR; trả đủ sách rồi bấm Quyết toán: phí được cấn trừ vào cọc, phần dư hoàn lại hoặc ghi nợ. Phiếu đã đóng chỉ điều chỉnh bằng chứng từ.':
     'Collect cash or VietQR transfers; once all books are back, click Settle: charges are offset against the deposit, the rest refunded or recorded as debt. Closed loans are only adjusted with a voucher.',
+  // Tour: Nhắc hạn trả
+  'Nhắc hạn trả': 'Due-date reminders',
+  'Danh sách sách quá hạn và sắp đến hạn để gọi điện, nhắn tin bạn đọc, rồi ghi nhận đã nhắc.':
+    'A list of overdue and soon-due books to call or message readers, then record that you reminded them.',
+  'Chọn sách cần nhắc': 'Choose books to remind about',
+  'Danh sách gồm mọi cuốn đã quá hạn và cuốn đến hạn trong số ngày tới bạn nhập (mặc định 2 ngày). Lọc theo chi nhánh và chọn cách nhắc: gọi điện, SMS, Zalo, email.':
+    'The list has every overdue book plus books due within the number of days you enter (2 by default). Filter by branch and choose how you remind: phone call, SMS, Zalo, email.',
+  'Bạn đọc cần liên hệ': 'Readers to contact',
+  'Mỗi dòng là một cuốn: bạn đọc, số điện thoại, email, sách, số phiếu, hạn trả và số ngày quá hạn (tô đỏ). Cột Đã nhắc cho biết lần nhắc gần nhất để khỏi gọi trùng. Bấm vào dòng để mở phiếu mượn.':
+    'Each row is one book: reader, phone, email, book, loan number, due date and days overdue (in red). The Reminded column shows the last reminder so nobody calls twice. Click a row to open the loan.',
+  'Ghi nhận đã nhắc': 'Record reminders',
+  'Xuất Excel': 'Export to Excel',
+  'Gọi hoặc nhắn xong, đánh dấu các dòng đã liên hệ rồi bấm nút này: phiếu mượn được ghi lần nhắc theo cách đã chọn ở trên.':
+    'After calling or messaging, tick the rows you contacted and click this button: the loans record the reminder with the method chosen above.',
+  'Tải danh sách về máy để chia cho nhiều người gọi hoặc gửi tin nhắn hàng loạt.':
+    'Download the list to share the calls among several people or send messages in bulk.',
   // Tour: Đặt giữ sách
   'Hàng chờ đặt giữ: sách trả về được giữ cho người đầu hàng, quá hạn lấy thì chuyển người kế.': 'Reservation queue: returned books are held for the first reader; if not picked up in time, they pass to the next.',
   'Hàng chờ': 'Queue',
