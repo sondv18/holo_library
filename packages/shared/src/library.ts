@@ -132,7 +132,7 @@ export function cardBlocks(s: CardState, policy: LockPolicy, now: number): CardB
   else if (s.cardExpiresAt < now) out.push({ code: 'EXPIRED', message: 'Thẻ bạn đọc đã hết hạn' });
   if (s.locked) out.push({ code: 'LOCKED', message: `Thẻ đang bị khóa${s.lockReason ? `: ${s.lockReason}` : ''}` });
   if (s.maxOverdueDays > policy.lockOverdueDays) out.push({ code: 'OVERDUE', message: `Có sách quá hạn ${s.maxOverdueDays} ngày` });
-  if (s.debtMinor > policy.lockDebtMinor) out.push({ code: 'DEBT', message: `Còn nợ ${s.debtMinor} đồng` });
+  if (s.debtMinor > policy.lockDebtMinor) out.push({ code: 'DEBT', message: `Còn nợ ${s.debtMinor.toLocaleString('vi-VN')} đồng` });
   return out;
 }
 

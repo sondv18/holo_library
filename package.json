@@ -1,6 +1,6 @@
 {
   "name": "library-holoai",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "type": "module",
   "description": "HOLO Library - quản lý thư viện nhỏ, tiệm cho thuê sách: đầu sách ISBN, mã vạch từng bản, thẻ bạn đọc theo hạng, mượn trả gia hạn bằng quét mã, đặt giữ, phí quá hạn, kiểm kê. Chạy trên 1 máy Windows hoặc trên VPS",

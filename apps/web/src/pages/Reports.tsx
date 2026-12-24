@@ -7,7 +7,7 @@ import { FileSpreadsheet, FileText } from 'lucide-react';
 import { api, download, errMsg } from '../lib/api.ts';
 import { cardFeeKindLabel, d, dt, methodLabel, money, monthStartIso, paymentKindLabel, todayIso } from '../lib/format.ts';
 import { toast } from '../lib/store.ts';
-import { t } from '../lib/i18n.ts';
+import { t, viDates } from '../lib/i18n.ts';
 import { DateRange, rangeQs, type Range } from '../components/DateRange.tsx';
 import { Button, Card, PageHeader, Stat, Table, Tabs } from '../components/ui.tsx';
 import { BranchSelect } from '../components/library.tsx';
@@ -147,7 +147,7 @@ export default function Reports() {
               rows={rows}
               rowKey={(r) => r.day}
               columns={[
-                { key: 'd', header: t('Ngày'), render: (r) => r.day },
+                { key: 'd', header: t('Ngày'), render: (r) => viDates(r.day) },
                 { key: 'n', header: t('Số phiếu trả'), align: 'right', render: (r) => r.loans },
                 { key: 'r', header: t('Phí thuê'), align: 'right', render: (r) => money(r.rentMinor) },
                 { key: 'c', header: t('Phụ phí, bồi thường'), align: 'right', render: (r) => money(r.chargesMinor) },

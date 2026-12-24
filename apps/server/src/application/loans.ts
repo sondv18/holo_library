@@ -423,7 +423,7 @@ export function createLoan(ctx: AppContext, actor: Actor, input: z.infer<typeof 
     const p = plan(ctx, actor, input.customerId, input.copyIds);
     if (p.hard.length) throw conflict('CANNOT_LEND', p.hard.join('; '), { problems: p.hard });
     const soft = [...p.soft];
-    if (p.depositMinor > 0 && !input.pay) soft.push(`Chưa thu cọc ${p.depositMinor} đồng`);
+    if (p.depositMinor > 0 && !input.pay) soft.push(`Chưa thu cọc ${p.depositMinor.toLocaleString('vi-VN')} đồng`);
     let waivedBy: string | null = null;
     if (soft.length) waivedBy = permOrApproval(ctx, actor, 'loans.waive', approval, `Chưa đủ điều kiện cho mượn: ${soft.join('; ')}`) ?? actor.userId;
     const id = uuidv7();
