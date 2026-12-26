@@ -18,8 +18,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("HOLO Library")]
 [assembly: AssemblyDescription("Quan ly thu vien nho, tiem cho thue sach - GPL-3.0-or-later")]
 [assembly: AssemblyCopyright("HOLO Library contributors - GPL-3.0-or-later")]
-[assembly: AssemblyVersion("0.1.5.0")]
-[assembly: AssemblyFileVersion("0.1.5.0")]
+[assembly: AssemblyVersion("0.1.6.0")]
+[assembly: AssemblyFileVersion("0.1.6.0")]
 
 namespace LibraryHoloAI
 {
